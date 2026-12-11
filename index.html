@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一人冒險扭蛋｜獨旅任務抽卡 × 城市集章</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#e8f6ff;color:#12314a}
+.wrap{max-width:760px;margin:auto;padding:14px 14px 54px}
+.hero{border-radius:26px;padding:24px 18px;color:#fff;background:radial-gradient(circle at 88% 0,rgba(251,191,36,.7),transparent 42%),linear-gradient(145deg,#0369a1,#06b6d4)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px}
+h1{font-size:34px;margin:12px 0 6px}h2{font-size:21px;margin:2px 0 10px}.sub{line-height:1.65;margin:0;opacity:.96}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stats div{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);border-radius:15px;padding:11px 4px;text-align:center}.stats b{display:block;font-size:18px}.stats span{font-size:11px}
+.card{background:#fff;border-radius:22px;padding:18px 16px;margin:14px 0;box-shadow:0 6px 24px rgba(3,105,161,.13)}
+.muted{color:#5b7a90;font-size:14px;line-height:1.65}.row{display:flex;gap:9px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}.chip{border:2px solid #bae6fd;background:#f0f9ff;border-radius:999px;padding:9px 14px;font-weight:800;color:#0369a1}.chip.on{background:#0284c7;color:#fff;border-color:#0284c7}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(90deg,#f97316,#ec4899);color:#fff;font-weight:900;font-size:16px;margin-top:12px}
+.btn.ghost{background:#e0f2fe;color:#0369a1}
+.machine{text-align:center;background:linear-gradient(180deg,#fff7ed,#ffe4e6);border:2px solid #fed7aa;border-radius:20px;padding:18px 12px}
+.ball{width:104px;height:104px;border-radius:50%;margin:8px auto;display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;background:radial-gradient(circle at 32% 28%,#fff7ed,#fb923c 45%,#db2777);box-shadow:inset -12px -14px 24px rgba(0,0,0,.18),0 14px 28px rgba(219,39,119,.3)}
+.ball.spin{animation:shake.55s ease-in-out 3}
+@keyframes shake{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-9deg) translateY(-7px)}75%{transform:rotate(9deg) translateY(4px)}}
+.quest{border-radius:18px;padding:15px;margin:11px 0;color:#fff;position:relative;overflow:hidden}
+.quest.kind{font-size:12px;font-weight:900;letter-spacing:.12em;opacity:.92}
+.quest.title{font-size:20px;font-weight:900;margin:5px 0}.quest p{margin:0;line-height:1.6;opacity:.95}
+.rarity{position:absolute;right:13px;top:13px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);padding:4px 9px;border-radius:999px;font-weight:900;font-size:12px}
+.done-btn{margin-top:11px;border:0;border-radius:11px;padding:10px 14px;background:#fff;color:#12314a;font-weight:900}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;text-align:center}
+.stamp{border:2px dashed #bae6fd;border-radius:16px;padding:13px 3px;color:#7aa7bf;font-weight:800;font-size:13px}
+.stamp.got{border-style:solid;border-color:#f97316;background:#fff7ed;color:#9a3412}
+.bar{margin:10px 0}.lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#5b7a90}.track{height:14px;background:#e0f2fe;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#06b6d4,#f97316);border-radius:999px}
+.cert{border-radius:18px;padding:18px;color:#fff;background:linear-gradient(125deg,#0c4a6e,#0284c7 55%,#db2777);text-align:center}
+textarea{width:100%;border-radius:12px;border:2px solid #bae6fd;padding:11px;font:inherit}
+select{width:100%;padding:12px;border-radius:12px;border:2px solid #bae6fd;font:inherit;font-weight:700}
+a{color:#0284c7}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="eyebrow">第二輪 · CODEX 主導</span>
+<h1>一人冒險扭蛋</h1><p class="sub">一個人旅行不用排滿行程。選城市、扭三個任務，吃飯、拍照、探索，完成就集章，集滿生成冒險證書。</p>
+<div class="stats"><div><b>+16%</b><span>台灣獨旅搜尋年增</span></div><div><b>釜山 +71%</b><span>海外獨旅黑馬</span></div><div><b>嘉義 +42%</b><span>國旅獨旅黑馬</span></div></div>
+<svg viewBox="0 0 700 105" style="width:100%;margin-top:8px" aria-hidden="true"><path d="M30 88 C180 30 300 96 440 48 S630 30 675 62" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/><g><circle cx="70" cy="76" r="13" fill="#fbbf24"/><circle cx="330" cy="72" r="13" fill="#fb7185"/><circle cx="610" cy="48" r="13" fill="#34d399"/></g><path d="M610 18 l5 12 13 1 -10 8 3 13 -11-7 -11 7 3-13 -10-8 13-1z" fill="#fff"/></svg>
+</header>
+
+<section class="card"><h2>1. 選城市與心情</h2>
+<div class="row" id="cities"></div>
+<p class="muted" style="margin:14px 0 6px">今天想怎麼玩？</p>
+<div class="row" id="vibes"></div>
+<p class="muted" style="margin:14px 0 6px">預算感覺</p>
+<select id="budget"><option value="省錢冒險">省錢冒險（小吃與散步為主）</option><option value="剛剛好" selected>剛剛好（吃好一點、走慢一點）</option><option value="犒賞自己">犒賞自己（今天我最大）</option></select></section>
+
+<section class="card"><h2>2. 扭出今日三任務</h2>
+<div class="machine"><div class="ball" id="ball">扭蛋</div><div class="muted" id="machineMsg">吃飯 × 拍照 × 探索，一次扭齊</div></div>
+<button class="btn" id="spin">扭一次</button>
+<div id="quests"></div></section>
+
+<section class="card"><h2>3. 城市集章冊</h2>
+<div class="stamps" id="stamps"></div>
+<div class="bar"><div class="lbl"><span>冒險進度</span><span id="progTxt">0 / 12 章</span></div><div class="track"><div class="fill" id="progBar" style="width:0%"></div></div></div>
+<p class="muted">完成任務就蓋章；同一城市集滿 3 章，解鎖該城市徽章。進度存在你的手機。</p></section>
+
+<section class="card"><h2>4. 冒險證書</h2>
+<div class="cert"><div style="letter-spacing:.25em;font-size:12px">SOLO QUEST CERTIFICATE</div>
+<div style="font-size:26px;font-weight:900;margin:8px 0" id="certTitle">一人冒險家</div>
+<div id="certBody">完成任務後，這裡會寫下你的戰績。</div></div>
+<button class="btn" id="makeCert">生成證書與分享文</button>
+<textarea id="shareTxt" rows="4" readonly placeholder="分享文會出現在這裡"></textarea>
+<button class="btn ghost" id="copyShare">複製分享文</button></section>
+
+<p class="muted">趨勢來源：<a href="https://www.taiwannews.com.tw/zh/news/6377179">Agoda 一人旅行熱潮（獨旅搜尋 +16%、釜山 +71%、嘉義 +42%）</a>。任務為範例企劃，出發前請自行確認店家營業與安全。資料只存你的手機。</p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const cities={
+'嘉義':{eat:['火雞肉飯巡禮：找一間在地人排隊的店，一個人坐吧台吃完','文化路夜市獨食挑戰：用 200 元吃三樣小吃','老宅咖啡廳放空：點一杯手沖，寫三行旅行日記'],
+photo:['拍一張木都老屋與光影的照片','在巷弄裡找三種不同顏色的門，拼成九宮格','拍下你覺得最有生活感的一個街角'],
+explore:['散步探索一條沒走過的巷子，走到盡頭再回頭','逛一個傳統市場，買一樣沒吃過的在地食材','找一間獨立書店，隨機翻開一頁讀完']},
+'釜山':{eat:['豬肉湯飯獨食：配一杯冰水，慢慢吃完','海雲台附近找一間海鮮小店，一個人點小份拼盤','廣安里咖啡廳看海，點一份甜點犒賞自己'],
+photo:['拍一張廣安大橋與海的合照','在甘川洞找一面彩色牆當背景自拍','拍下今天最喜歡的一張海邊光影'],
+explore:['沿海邊步道走 30 分鐘，不看手機','逛一座傳統市場，買一樣韓國零食回飯店','搭一站沒去過的地鐵站，隨意探索一小時']},
+'台東':{eat:['米苔目加一顆滷蛋，一個人吃光光','找一間在地早餐店，點招牌配豆漿','夜市獨食：選三攤，各買小份'],
+photo:['拍一張山與海同框的照片','在鐵花村附近拍一張文創小物','拍下今天的天空，記錄雲的形狀'],
+explore:['租腳踏車騎一段海岸線','去海邊坐 20 分鐘，只聽浪聲','逛一間在地選物店，帶走一件小紀念品']},
+'福岡':{eat:['屋台拉麵獨食：坐在攤前吃完一碗','找一間明太子料理小店，一個人開動','便利商店甜點評比：買三樣選出冠軍'],
+photo:['拍一張大濠公園的湖面倒影','在商店街找一面有趣的招牌合照','拍下你今天最想寄給朋友的一幕'],
+explore:['散步去一座神社，抽一支籤','逛一間二手書店，找一本看不懂但很美的書','沿河邊走一段，數經過幾座橋']}};
+const vibes=['療癒放空','吃貨模式','拍照打卡','隨機冒險'];
+let city='嘉義',vibe='療癒放空',current=[];
+let stamps=JSON.parse(localStorage.getItem('solo-stamps')||'{}');
+function renderChips(id,arr,get,set){$(id).innerHTML=arr.map(v=>`<button class="chip ${v===get()?'on':''}" data-v="${v}">${v}</button>`).join('');
+document.querySelectorAll(id+'.chip').forEach(b=>b.onclick=()=>{set(b.dataset.v);renderAll()})}
+function renderStamps(){const names=Object.keys(cities);let total=0;
+$('#stamps').innerHTML=names.map(n=>{const c=Math.min(3,stamps[n]||0);total+=c;
+return `<div class="stamp ${c>=3?'got':''}">${c>=3?'★':'☆'}<br>${n}<br>${c}/3 章</div>`}).join('');
+$('#progTxt').textContent=total+' / 12 章';$('#progBar').style.width=(total/12*100)+'%'}
+function renderAll(){renderChips('#cities',Object.keys(cities),()=>city,v=>city=v);
+renderChips('#vibes',vibes,()=>vibe,v=>vibe=v);renderStamps()}
+const kinds=[['eat','吃飯任務','#f97316'],['photo','拍照任務','#db2777'],['explore','探索任務','#0284c7']];
+const rarities=['普通','稀有','傳說'];
+$('#spin').onclick=()=>{const ball=$('#ball');ball.classList.remove('spin');void ball.offsetWidth;ball.classList.add('spin');
+$('#machineMsg').textContent='扭蛋轉動中……';
+setTimeout(()=>{current=kinds.map(([k,label,col])=>{const pool=cities[city][k];
+return{kind:label,col,text:pool[Math.floor(Math.random()*pool.length)],rarity:rarities[Math.floor(Math.random()*3)],done:false}});
+ball.textContent=city;$('#machineMsg').textContent=`${city} · ${vibe} · ${$('#budget').value}，三任務出爐`;
+renderQuests()},900)};
+function renderQuests(){$('#quests').innerHTML=current.map((q,i)=>`<div class="quest" style="background:linear-gradient(125deg,${q.col},#12314a)">
+<span class="rarity">${q.rarity}</span><div class="kind">${q.kind}</div><div class="title">${q.done?'✓ 已完成':'任務 '+(i+1)}</div><p>${q.text}</p>
+${q.done?'':`<button class="done-btn" data-d="${i}">完成，蓋章！</button>`}</div>`).join('');
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const q=current[+b.dataset.d];q.done=true;
+stamps[city]=(stamps[city]||0)+1;localStorage.setItem('solo-stamps',JSON.stringify(stamps));
+renderQuests();renderStamps()})}
+$('#makeCert').onclick=()=>{const total=Object.values(stamps).reduce((s,v)=>s+Math.min(3,v),0);
+const badges=Object.keys(cities).filter(n=>(stamps[n]||0)>=3);
+const title=total>=9?'傳說獨旅者':total>=5?'城市探索家':total>=1?'一人冒險家':'準備出發的人';
+$('#certTitle').textContent=title;
+$('#certBody').innerHTML=`已集 ${total} 章${badges.length?'，解鎖徽章：'+badges.join('、'):''}<br>最新目的地：${city}（${vibe}）`;
+$('#shareTxt').value=`我在${city}扭到三個獨旅任務，已集 ${total} 章，稱號「${title}」。一個人旅行也可以像玩遊戲，你敢扭嗎？`};
+$('#copyShare').onclick=async()=>{if(!$('#shareTxt').value)$('#makeCert').click();
+try{await navigator.clipboard.writeText($('#shareTxt').value);$('#copyShare').textContent='已複製，去貼給朋友'}catch(e){$('#shareTxt').select()}};
+renderAll();
+</script></body></html>
